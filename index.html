@@ -1,47 +1,83 @@
 <!DOCTYPE html>
-<html lang="en-US">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
-    <title>Quick hummus recipe</title>
-  </head>
-  <body>
-    <h1>Quick hummus recipe</h1>
-    <p>
-    This recipe makes quick, tasty hummus, with no messing. It has been adapted from a number of different recipes that I have read over the years.
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+</head>
+<body>
+
+    <form action="/my-handling-form-page" method="post">
+        <!-- Name field -->
+        <p>
+            <label for="name">Name:</label>
+            <input type="text" name="user_name" id="name" required>
+        </p>
+
+        <!-- Email field -->
+        <p>
+            <label for="mail">Email:</label>
+            <input type="email" name="user_email" id="mail" required>
+        </p>
+        <p>
+    <label for="phone">Phone Number:</label>
+    <input type="tel" name="user_phone" id="phone" 
+           pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" 
+           placeholder="123-456-7890" required>
 </p>
 <p>
-    Hummus is a delicious thick paste used heavily in Greek and Middle Eastern dishes. It is very tasty with salad, grilled meats and pitta breads.
-   </p> 
-    
-    <h4>Ingredients</h4>
-    <ul>
-    <li>1 can (400g) of chick peas (garbanzo beans)</li>
-    <li>175g of tahini</li>
-    <li> 6 sundried tomatoes</li>
-    <li>Half a red pepper</li>
-    <li> A pinch of cayenne pepper</li>
-    <li> 1 clove of garlic</li>
-    <li>A dash of olive oil</li>
-    </ul>
-    <h4>Instructions</h4>
-     <ul>
-        <li>Remove the skin from the garlic, and chop coarsely</li>
-        <li> Remove all the seeds and stalk from the pepper, and chop coarsely</li>
-        <li>Add all the ingredients into a food processor</li>
-        <li>Process all the ingredients into a paste.</li>
-        <li>If you want a coarse "chunky" hummus, process it for a short time</li>
-        <li>If you want a smooth hummus, process it for a longer time</li>
+    <label for="attendees">Number of Attendees:</label>
+    <input type="number" name="attendees" id="attendees" min="1" max="10" required>
+</p>
+<p>
+    <label for="event_date">Event Date:</label>
+    <input type="date" name="event_date" id="event_date" min="2025-08-10" required>
+</p>
+<p>
+    <label for="event_time">Event Time:</label>
+    <input type="time" name="event_time" id="event_time" required>
+</p>
+<p>
+    <label for="event_type">Event Type:</label>
+    <select name="event_type" id="event_type" required>
+        <option value="" disabled selected>Select an event type</option>
+        <option value="conference">Conference</option>
+        <option value="workshop">Workshop</option>
+        <option value="webinar">Webinar</option>
+    </select>
+</p>
+<p>
+    <label>Dietary Restrictions:</label><br>
+    <input type="checkbox" id="vegetarian" name="dietary[]" value="vegetarian">
+    <label for="vegetarian">Vegetarian</label><br>
 
-    </ul>
-    For a different flavour, you could try blending in a small measure of lemon and coriander, chili pepper, lime and chipotle, harissa and mint, or spinach and feta cheese. Experiment and see what works for you.
+    <input type="checkbox" id="gluten_free" name="dietary[]" value="gluten_free">
+    <label for="gluten_free">Gluten-Free</label>
+</p>
+<p>
+    <label>T-shirt Size:</label><br>
+    <input type="radio" id="size_s" name="tshirt_size" value="S" required>
+    <label for="size_s">S</label><br>
 
-    <h4>Storage</h4>
+    <input type="radio" id="size_m" name="tshirt_size" value="M">
+    <label for="size_m">M</label><br>
 
-    Refrigerate the finished hummus in a sealed container. You should be able to use it for about a week after you've made it. If it starts to become fizzy, you should definitely discard it.
+    <input type="radio" id="size_l" name="tshirt_size" value="L">
+    <label for="size_l">L</label><br>
 
-    Hummus is suitable for freezing; you should thaw it and use it within a couple of months.
+    <input type="radio" id="size_xl" name="tshirt_size" value="XL">
+    <label for="size_xl">XL</label>
+</p>
+<p>
+    <label for="comments">Comments / Questions:</label><br>
+    <textarea id="comments" name="comments" maxlength="250" rows="4" cols="40" placeholder="Enter your comments here (max 250 characters)"></textarea>
+</p>
 
 
-  </body>
+        <!-- Submit button -->
+        <p>
+            <button type="submit">Submit</button>
+        </p>
+    </form>
+
+</body>
 </html>
